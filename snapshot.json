@@ -1,0 +1,321 @@
+{
+ "capturedAt": "2026-12-10T22:40:04.098006+00:00",
+ "tokens": [
+  {
+   "mint": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+   "symbol": "TWO",
+   "name": "TwoStrangers",
+   "volume24hUsd": 3437797.78633506,
+   "reserveUsd": 86937.2647,
+   "holders": [
+    {
+     "address": "HdngvFTYVLFETcmv5ND3G3upH4yNR5r6NLyFUJtYD5mo",
+     "balanceUsd": 55192.36,
+     "sharePct": 4.8715,
+     "unrealizedPnlUsd": null,
+     "entity": "LP"
+    },
+    {
+     "address": "BLvwUkZWoBmXM7zqUnjDGVFtyDo67WhCCyXj4itVENG5",
+     "balanceUsd": 42227.93,
+     "sharePct": 3.7272,
+     "unrealizedPnlUsd": 23211.2320792699,
+     "entity": null
+    },
+    {
+     "address": "92HedMSGyfSjxMitZw4K5KDwHTadPbpTjVzjyEFfxLj3",
+     "balanceUsd": 26090.64,
+     "sharePct": 2.3028,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "BAr5csYtpWoNpwhUjixX7ZPHXkUciFZzjBp9uNxZXJPh",
+     "balanceUsd": 25774.6,
+     "sharePct": 2.275,
+     "unrealizedPnlUsd": 8508.6860945109,
+     "entity": null
+    },
+    {
+     "address": "GccvEcZqMrcNdp3CarCasGdN5dUfdQ4wZ6iQsk5myRzX",
+     "balanceUsd": 23081.77,
+     "sharePct": 2.0373,
+     "unrealizedPnlUsd": 12256.6838284433,
+     "entity": null
+    },
+    {
+     "address": "6K6BvEW131wbkhvssFp8PsMXVXUEw8JiCDn9sGLqmePL",
+     "balanceUsd": 22211.75,
+     "sharePct": 1.9605,
+     "unrealizedPnlUsd": 20165.7157860543,
+     "entity": null
+    },
+    {
+     "address": "FLjKtyJ4YhAkbVmq83wueBiaaTESTF6V8nV9Vx4TSRfy",
+     "balanceUsd": 20901.43,
+     "sharePct": 1.8448,
+     "unrealizedPnlUsd": 20.07365376,
+     "entity": null
+    },
+    {
+     "address": "CN1QYNcCcoMKMKRyYQsHnupEcUK3FxL4LN3aTpGvNt28",
+     "balanceUsd": 18303.12,
+     "sharePct": 1.6155,
+     "unrealizedPnlUsd": 11384.3714709455,
+     "entity": null
+    },
+    {
+     "address": "BiNNj1wQzJPHMMmzSJees3K2fPwjSZCAcwXyGyW6c9Cj",
+     "balanceUsd": 18154.14,
+     "sharePct": 1.6023,
+     "unrealizedPnlUsd": 12772.3485054324,
+     "entity": null
+    },
+    {
+     "address": "C7jCtYQvFqUVv7SsgRbAUht36dyjzCycRK5RT9dZvBBM",
+     "balanceUsd": 13719.85,
+     "sharePct": 1.211,
+     "unrealizedPnlUsd": 5334.4578453128,
+     "entity": null
+    }
+   ]
+  },
+  {
+   "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+   "symbol": "TripleT",
+   "name": "Tung Tung Tung Sahur",
+   "volume24hUsd": 475375.794646442,
+   "reserveUsd": 258117.8063,
+   "holders": [
+    {
+     "address": "3KFCgJ5R3zshW8hTDbzjSrrKSRYmKvsMfhc4Vo4iddxD",
+     "balanceUsd": 133167.87,
+     "sharePct": 6.451,
+     "unrealizedPnlUsd": null,
+     "entity": "LP"
+    },
+    {
+     "address": "8k1BPp8pCxq7RJxxBz3BUxvBjsfjhkHKnhr2WSQABGM9",
+     "balanceUsd": 68669.41,
+     "sharePct": 3.3265,
+     "unrealizedPnlUsd": -253144.86648652458,
+     "entity": null
+    },
+    {
+     "address": "42fB6KWYCTRVxCBh3iCZ9zRF83srUcHvh2Twy5sUKNbd",
+     "balanceUsd": 55743.75,
+     "sharePct": 2.7004,
+     "unrealizedPnlUsd": -82781.41071867384,
+     "entity": null
+    },
+    {
+     "address": "JD4r4SXYiJGfNgpz74eExYKqhrKS6xmdokNKi7mEFrj1",
+     "balanceUsd": 48959.96,
+     "sharePct": 2.3717,
+     "unrealizedPnlUsd": null,
+     "entity": null
+    },
+    {
+     "address": "BQVz7fQ1WsQmSTMY3umdPEPPTm1sdcBcX9sP7o6kPRmB",
+     "balanceUsd": 40729.93,
+     "sharePct": 1.9731,
+     "unrealizedPnlUsd": -72602.24754010023,
+     "entity": null
+    },
+    {
+     "address": "87rRdssFiTJKY4MGARa4G5vQ31hmR7MxSmhzeaJ5AAxJ",
+     "balanceUsd": 40006.55,
+     "sharePct": 1.938,
+     "unrealizedPnlUsd": -12149.396997032818,
+     "entity": null
+    },
+    {
+     "address": "BMy2cZCzvQgrmKGXwc2UkHp1YQLyeeVvLD6SwktpRERy",
+     "balanceUsd": 39770.71,
+     "sharePct": 1.9266,
+     "unrealizedPnlUsd": null,
+     "entity": null
+    },
+    {
+     "address": "B3hbgMYehhUK92hWATNbrwQXJdfFeqhhN4Au7P23G3V7",
+     "balanceUsd": 37075.48,
+     "sharePct": 1.796,
+     "unrealizedPnlUsd": -4041.6933331075234,
+     "entity": null
+    },
+    {
+     "address": "7QASqetDcQqkcDWs14V3BUCPDiMp88msaCocr75MZajx",
+     "balanceUsd": 30977.66,
+     "sharePct": 1.5006,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "FjxgGwchRnwxaEcTTNJ8MHkoUqZDHwuEVHawMGASx441",
+     "balanceUsd": 29843.78,
+     "sharePct": 1.4457,
+     "unrealizedPnlUsd": null,
+     "entity": null
+    }
+   ]
+  },
+  {
+   "mint": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+   "symbol": "STONK",
+   "name": "STONK",
+   "volume24hUsd": 1323522.10748409,
+   "reserveUsd": 1018927.4878,
+   "holders": [
+    {
+     "address": "Beqv6dzTcjV2eodo8RRXCiCcnSYrS1vkQKhfqwHXqeit",
+     "balanceUsd": 2629071.46,
+     "sharePct": 5.8769,
+     "unrealizedPnlUsd": 810820.4462005039,
+     "entity": null
+    },
+    {
+     "address": "4j9kCRiUzPJ954qh8MQV4idnJB2HQ4daaNn4R6SrTBpL",
+     "balanceUsd": 1168842.56,
+     "sharePct": 2.6128,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "BmDYcavQw3hKZAvXQt5QMkj5dBtpmhCCGJkH26SRkPxA",
+     "balanceUsd": 1146306.57,
+     "sharePct": 2.5624,
+     "unrealizedPnlUsd": null,
+     "entity": null
+    },
+    {
+     "address": "F5hkYsi8JxjyA2JHN5CA7MbnnhWubkXB2ZQB7Gkaxqs6",
+     "balanceUsd": 855797.6,
+     "sharePct": 1.913,
+     "unrealizedPnlUsd": 92362.8168033552,
+     "entity": null
+    },
+    {
+     "address": "9BMzTpSo4URse1oN666pmexhdjpU1vA5p7LtroCFQdLU",
+     "balanceUsd": 752350.32,
+     "sharePct": 1.6818,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "7FDFjmRS6qtwbFHDhmPYNzJhuEdP9Rpfeeu3sKULEmsk",
+     "balanceUsd": 602720.33,
+     "sharePct": 1.3473,
+     "unrealizedPnlUsd": -367823.46981736977,
+     "entity": null
+    },
+    {
+     "address": "4UrFSCrGxgoCtCUBAEZq7ZmPK3Pczkxx7PwYnkBMi1KR",
+     "balanceUsd": 598040.28,
+     "sharePct": 1.3368,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
+     "balanceUsd": 580951.05,
+     "sharePct": 1.2986,
+     "unrealizedPnlUsd": null,
+     "entity": "LP"
+    },
+    {
+     "address": "4Hw4QR35CHmfU99MRTZPUwU6h1zzToaw5yBW2pu6BP5x",
+     "balanceUsd": 549978.6,
+     "sharePct": 1.2294,
+     "unrealizedPnlUsd": -1198397.213513346,
+     "entity": null
+    },
+    {
+     "address": "3cBB2ZyoNy8YEquSSzR2Rpggp9vcrfz4NcbCKHp7BzvT",
+     "balanceUsd": 529254.43,
+     "sharePct": 1.1831,
+     "unrealizedPnlUsd": -820723.1562940134,
+     "entity": null
+    }
+   ]
+  },
+  {
+   "mint": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+   "symbol": "CLAUDIA",
+   "name": "Claudia",
+   "volume24hUsd": 859433.438457821,
+   "reserveUsd": 521335.8003,
+   "holders": [
+    {
+     "address": "BxSyCeHn7v6JUzRrLonRf2QjVv8TQvHTUa8jfD3VqewA",
+     "balanceUsd": 540344.88,
+     "sharePct": 4.4658,
+     "unrealizedPnlUsd": 0.0,
+     "entity": null
+    },
+    {
+     "address": "4GELppbfrevo3eQ8nAywmN2irRrCeGTSmQ19vwzyTS8P",
+     "balanceUsd": 285311.81,
+     "sharePct": 2.358,
+     "unrealizedPnlUsd": 100771.5710583962,
+     "entity": null
+    },
+    {
+     "address": "49KBrKBiG91fHRrfDcf9xWyrwuzhiRaP2Ag4TmUADbTw",
+     "balanceUsd": 280535.44,
+     "sharePct": 2.3185,
+     "unrealizedPnlUsd": 273595.587193131,
+     "entity": null
+    },
+    {
+     "address": "Fe7bpDYCs74GqiCUF14HwgUMToPKV1d9mDYVX5BTohFr",
+     "balanceUsd": 245357.2,
+     "sharePct": 2.0278,
+     "unrealizedPnlUsd": null,
+     "entity": "LP"
+    },
+    {
+     "address": "EjhX8RakDRQzxg8YHAPDvVNPp2eog8bWX26KDmhivBhf",
+     "balanceUsd": 226419.9,
+     "sharePct": 1.8713,
+     "unrealizedPnlUsd": 100746.4228414145,
+     "entity": null
+    },
+    {
+     "address": "3zufTvMinxWrAgupp28TeeAdw3bJFBMXN32VneWPhd9f",
+     "balanceUsd": 226165.79,
+     "sharePct": 1.8692,
+     "unrealizedPnlUsd": 218270.5827915241,
+     "entity": null
+    },
+    {
+     "address": "9ab9J1hMmkgvNUpNHfNh85qrtYHAiEujyfYb2xSJhiFr",
+     "balanceUsd": 183929.92,
+     "sharePct": 1.5201,
+     "unrealizedPnlUsd": 147133.2144978009,
+     "entity": null
+    },
+    {
+     "address": "3kfRbS3HhkLyirFth2EfokCwQLvQA1LwWxrxca7U2C5T",
+     "balanceUsd": 170707.88,
+     "sharePct": 1.4108,
+     "unrealizedPnlUsd": 21574.5083412397,
+     "entity": null
+    },
+    {
+     "address": "2QefNUdC4y6MBMbu7VDPaR8G7bwEaF9g9nfd7GvBkNm2",
+     "balanceUsd": 156549.47,
+     "sharePct": 1.2938,
+     "unrealizedPnlUsd": 49828.3196654768,
+     "entity": null
+    },
+    {
+     "address": "6cbzf8aQQM8woSmJ42DyEXxWvfbU2zuJZuB8yFkJKNy",
+     "balanceUsd": 139064.71,
+     "sharePct": 1.1493,
+     "unrealizedPnlUsd": 54460.8261562261,
+     "entity": null
+    }
+   ]
+  }
+ ]
+}
