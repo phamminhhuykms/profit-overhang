@@ -1,0 +1,1 @@
+{"rewrites":[{"destination":"/api/cg?path=:path*","source":"/api/cg/:path*"}]}
