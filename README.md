@@ -11,12 +11,14 @@ sell-pressure overhang with every number traceable to its source holder row.
 - **Overhang multiple** — top holders' positive unrealized PnL ÷ quote-side
   pool liquidity (≈ reserve/2), with a risk gauge (low / elevated / high / severe).
 - **Days of volume** — the same profit ÷ 24h volume.
-- **PnL coverage badge** — no verdict is shown below 50% coverage; blind math
+- **PnL coverage badge** — no band or multiple is shown below 50% coverage; blind math
   is never presented as fact. Underwater holders are reported separately,
   never netted against profit.
 - **Holder table** — balance, unrealized PnL, Solscan link, one-click exclude.
 - **Holder overlap** — wallets in both tokens' top holders (rotation signal).
-- **Trending chips** — one click loads a currently trending Solana token.
+- **Snapshot chips** — one click loads a token that was trending when the
+  holder snapshot was captured (date shown on the chip row); holder PnL then
+  loads live through the proxy when available.
 - Shareable URLs (`?a=<mint>&b=<mint>`).
 
 ## Run locally
@@ -28,11 +30,14 @@ GeckoTerminal, and holder PnL falls back to a timestamped snapshot
 (`snapshot.json`, captured from the Analyst API) or clearly-labeled demo rows.
 
 ## Deploy
-Static page + one proxy function. Netlify: `netlify.toml` rewrites
-`/api/cg/*` to `netlify/functions/cg.mjs`; set env `CG_API_KEY` in the host
-dashboard. `node build.mjs` bundles a single self-contained `dist/index.html`.
-Any static host works for the snapshot mode; the proxy is only needed for
-live holder PnL on arbitrary mints.
+Static page + one proxy function. Production runs on Vercel
+(`api/cg.mjs` + `vercel.json` rewrite, env `CG_API_KEY` set in the Vercel
+dashboard): https://profit-overhang-muse-8469.vercel.app/ . The Vercel
+project is not linked to GitHub, so pushing this repo does **not** redeploy —
+deploy manually and verify on the live URL. A Netlify variant
+(`netlify.toml` + `netlify/functions/cg.mjs`) is kept as fallback, and
+`node build.mjs` bundles a single self-contained `dist/index.html` for
+snapshot-only hosting.
 
 ## How CoinGecko API is used
 - `GET /onchain/networks/solana/tokens/{mint}/top_holders?include_pnl_details=true`

@@ -15,9 +15,10 @@ export async function fetchTokenPublic(mint) {
     { headers: { accept: "application/json" } });
   if (!r.ok) throw new Error(`GeckoTerminal ${r.status}`);
   const a = (await r.json()).data.attributes;
+  const num = v => Number.isFinite(+v) ? +v : 0;
   return { mint, symbol: a.symbol, name: a.name,
-           priceUsd: +a.price_usd, volume24hUsd: +(a.volume_usd?.h24 ?? 0),
-           reserveUsd: +a.total_reserve_in_usd };
+           priceUsd: num(a.price_usd), volume24hUsd: num(a.volume_usd?.h24 ?? 0),
+           reserveUsd: num(a.total_reserve_in_usd) };
 }
 
 export async function fetchHoldersAnalyst(mint) {
@@ -31,14 +32,15 @@ export async function fetchHoldersAnalyst(mint) {
   // unrealized_pnl_usd / realized_pnl_usd / average_buy_price_usd (nullable,
   // null mainly on LP rows). Coverage measured: 7-9 of top 10 non-null.
   const rows = d.data?.attributes?.holders ?? d.data ?? d.holders ?? [];
+  const num = v => v == null || !Number.isFinite(+v) ? null : +v;
   return rows.map(h => {
     const a = h.attributes ?? h;
     return { address: a.address ?? a.wallet_address,
-             balanceUsd: +(a.value ?? a.balance_usd ?? a.usd_value ?? 0),
-             sharePct: +(a.percentage ?? a.share_pct ?? 0),
-             unrealizedPnlUsd: a.unrealized_pnl_usd == null ? null : +a.unrealized_pnl_usd,
+             balanceUsd: num(a.value ?? a.balance_usd ?? a.usd_value) ?? 0,
+             sharePct: num(a.percentage ?? a.share_pct) ?? 0,
+             unrealizedPnlUsd: num(a.unrealized_pnl_usd),
              entity: a.label ?? a.entity_label ?? null };
-  });
+  }).filter(h => typeof h.address === "string" && h.address.length >= 32);
 }
 
 export async function loadToken(mint, fixture) {
@@ -50,14 +52,14 @@ export async function loadToken(mint, fixture) {
                         reserveUsd: fixture?.reserveUsd ?? 0 };
   let holders = null, holdersSource = "unavailable";
   try { holders = await fetchHoldersAnalyst(mint); } catch { holders = null; }
-  if (holders) holdersSource = "coingecko-analyst";
+  if (holders?.length) holdersSource = "coingecko-analyst";
   else {
     try { const snap = await (await fetch("./snapshot.json")).json();
       const t = snap.tokens.find(x => x.mint === mint);
       if (t) { holders = t.holders; holdersSource = "snapshot " + snap.capturedAt.slice(0,16).replace("T"," ") + " UTC";
         if (!pub) { base.symbol=t.symbol; base.name=t.name; base.volume24hUsd=t.volume24hUsd; base.reserveUsd=t.reserveUsd; } }
     } catch {}
-    if (!holders && fixture) { holders = fixture.holders; holdersSource = "fixture-demo"; }
+    if (!holders?.length && fixture) { holders = fixture.holders; holdersSource = "fixture-demo"; }
   }
   return { ...base, holders: holders ?? [], holdersSource,
            publicLive: !!pub };

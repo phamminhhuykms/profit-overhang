@@ -4,7 +4,7 @@
 <title>ProfitOverhang — Solana sell-pressure risk</title>
 <style>
 :root{--bg:#0b0f14;--card:#131a22;--line:#22303d;--tx:#e8eef4;--mut:#8fa3b3;
---low:#2fbf71;--elevated:#e6c229;--high:#f08c1e;--severe:#e5484d;--nodata:#5b6b78}
+--low:#2fbf71;--elevated:#e6c229;--high:#f08c1e;--severe:#e5484d;--no-data:#5b6b78;--insufficient-coverage:#e6c229}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);
 font:15px/1.5 system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:24px 16px 48px}
 h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 20px}
@@ -19,6 +19,7 @@ button{background:#1d6fd1;color:#fff;border:0;border-radius:8px;padding:10px 18p
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
 td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
 td:first-child,th:first-child{text-align:left;font-family:monospace}
+.tbl{overflow-x:auto}@media(max-width:480px){.big{font-size:26px}td,th{padding:5px 4px}input{min-width:200px}}
 .pos{color:var(--low)}.neg{color:var(--severe)}
 .badge{display:inline-block;border:1px solid var(--line);border-radius:99px;
 padding:1px 9px;font-size:12px;color:var(--mut);margin-left:6px}
@@ -39,8 +40,9 @@ Every number traces to its source row.</p>
 <div class="card" id="overlap" style="margin-top:16px;display:none"></div>
 <details class="card" style="margin-top:16px"><summary><strong>Methodology — read before trusting the gauge</strong></summary>
 <p class="mut">Numerator: sum of <em>positive</em> unrealized PnL of the top holders (entity/LP wallets excluded; underwater holders shown separately, never netted).
+The Analyst top_holders endpoint returns the top 10 holders; labeled entity/LP wallets are excluded, so the cohort is at most 10 wallets.
 Denominators: quote-side liquidity (≈ reserve/2 — total reserve overstates exit capacity ~2×) and 24h volume ("days of volume").
-No verdict when PnL coverage &lt;50% of cohort balance. Bands: low &lt;0.5×, elevated 0.5–1.5×, high 1.5–3×, severe ≥3× quote liquidity.
+No verdict (no band, no multiple) when PnL coverage &lt;50% of cohort balance. Snapshot holder rows are timestamped and mixed with live market denominators only with that timestamp shown. Bands: low &lt;0.5×, elevated 0.5–1.5×, high 1.5–3×, severe ≥3× quote liquidity.
 Holder PnL: CoinGecko Analyst top_holders. Price/volume/reserve: GeckoTerminal live. Snapshot fallback is timestamped on the card.</p></details>
 <footer>Data: CoinGecko onchain API (top holders + wallet PnL, Analyst) and
 GeckoTerminal public pools. Solana mainnet mints. Not financial advice.</footer>
@@ -54,6 +56,9 @@ const $ = s => document.querySelector(s);
 const usd = n => n == null ? "—" : "$" + Math.round(n).toLocaleString("en-US");
 const mult = n => n == null ? "—" : n.toFixed(2) + "×";
 const short = a => a.slice(0, 4) + "…" + a.slice(-4);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 const excluded = { A: new Set(), B: new Set() };
 let state = {};
 
@@ -62,62 +67,99 @@ function card(key, t) {
     reserveUsd: t.reserveUsd, excluded: excluded[key] });
   state[key] = { t, r };
   const demo = t.holdersSource === "fixture-demo";
+  const stale = demo || t.holdersSource.startsWith("snapshot");
+  const verdict = !["no-data", "insufficient-coverage"].includes(r.band);
   const rows = r.cohort.map(h => `<tr>
-    <td><a href="https://solscan.io/account/${h.address}" target="_blank" rel="noopener">${short(h.address)}</a></td>
+    <td><a href="https://solscan.io/account/${encodeURIComponent(h.address)}" target="_blank" rel="noopener">${esc(short(h.address))}</a></td>
     <td>${usd(h.balanceUsd)}</td>
     <td class="${h.unrealizedPnlUsd > 0 ? "pos" : h.unrealizedPnlUsd < 0 ? "neg" : ""}">
       ${h.unrealizedPnlUsd == null ? "unknown" : usd(h.unrealizedPnlUsd)}</td>
-    <td><button data-ex="${key}:${h.address}" title="Exclude wallet">✕</button></td></tr>`).join("");
+    <td><button data-ex="${key}:${esc(h.address)}" title="Exclude wallet">✕</button></td></tr>`).join("");
   return `<div class="card">
-    <div class="band" style="color:var(--${r.band})">${r.band} overhang</div>
-    <div class="big">${mult(r.liquidityMultiple)} <span class="mut">of quote liquidity</span></div>
+    <div class="band" style="color:var(--${r.band})">${r.band.replace(/-/g," ")}${verdict ? " overhang" : " — no verdict"}</div>
+    <div class="big">${verdict ? mult(r.liquidityMultiple) : "—"} <span class="mut">of quote liquidity</span></div>
     <div style="height:10px;background:#0b0f14;border-radius:99px;overflow:hidden;margin:8px 0">
-      <div style="height:100%;width:${Math.min(100,(r.liquidityMultiple||0)/3*100)}%;background:var(--${r.band})"></div></div>
-    <div><strong>${t.symbol}</strong> · ${t.name}
-      <span class="badge ${demo ? "warn" : ""}">${demo ? "DEMO holder data — Analyst key pending"
-        : t.holdersSource}</span>
-      <span class="badge">PnL coverage ${Math.round(r.coverageByBalance * 100)}% of top-20 balance</span></div>
-    <p class="mut">Top-20 unrealized profit <strong>${usd(r.profitUsd)}</strong>
-      (underwater ${usd(r.lossUsd)} shown separately, never netted) ·
-      ${mult(r.daysOfVolume)} days of 24h volume (${usd(t.volume24hUsd)}) ·
+      <div style="height:100%;width:${verdict ? Math.min(100,(r.liquidityMultiple||0)/3*100) : 0}%;background:var(--${r.band})"></div></div>
+    <div><strong>${esc(t.symbol)}</strong> · ${esc(t.name)}
+      <span class="badge ${stale ? "warn" : ""}">${demo ? "DEMO holder data — synthetic rows"
+        : esc(t.holdersSource)}</span>
+      <span class="badge">PnL coverage ${Math.round(r.coverageByBalance * 100)}% of cohort balance</span></div>
+    <p class="mut">Top-holder unrealized profit <strong>${usd(r.profitUsd)}</strong>
+      (${r.cohort.length} wallets after entity exclusion; underwater ${usd(r.lossUsd)} shown separately, never netted) ·
+      ${r.daysOfVolume == null ? "—" : r.daysOfVolume.toFixed(2)} days of 24h volume (${usd(t.volume24hUsd)}) ·
       quote-side liquidity ${usd(r.quoteLiquidityUsd)} of ${usd(t.reserveUsd)} reserve ·
-      ${r.excludedEntities} labeled entity wallets excluded</p>
-    <table><tr><th>Holder</th><th>Balance</th><th>Unrealized PnL</th><th></th></tr>${rows}</table>
+      ${r.excludedEntities} labeled entity wallet${r.excludedEntities === 1 ? "" : "s"} excluded${r.excludedManual
+        ? ` · ${r.excludedManual} manually excluded <button data-reset="${key}">reset</button>` : ""}</p>
+    <div class="tbl"><table><tr><th>Holder</th><th>Balance</th><th>Unrealized PnL</th><th></th></tr>${rows}</table></div>
   </div>`;
 }
 
+function render() {
+  const { A: ta, B: tb } = loaded;
+  $("#cards").innerHTML = card("A", ta) + (tb ? card("B", tb) : "");
+  if (tb) {
+    const ov = holderOverlap(state.A.r.cohort, state.B.r.cohort);
+    $("#overlap").style.display = "block";
+    $("#overlap").innerHTML = `<strong>Holder overlap</strong>
+      <span class="mut">${ov.length} top-holder wallets hold both tokens — rotation signal</span>
+      <div class="tbl"><table><tr><th>Wallet</th><th>${esc(ta.symbol)} PnL</th><th>${esc(tb.symbol)} PnL</th></tr>
+      ${ov.map(o => `<tr><td>${esc(short(o.address))}</td><td>${usd(o.a.unrealizedPnlUsd)}</td>
+        <td>${usd(o.b.unrealizedPnlUsd)}</td></tr>`).join("")}</table></div>`;
+  } else {
+    $("#overlap").style.display = "none";
+    $("#overlap").innerHTML = "";
+  }
+  document.querySelectorAll("[data-ex]").forEach(btn =>
+    btn.onclick = () => { const [k, addr] = btn.dataset.ex.split(/:(.+)/);
+      excluded[k].add(addr); render(); });
+  document.querySelectorAll("[data-reset]").forEach(btn =>
+    btn.onclick = () => { excluded[btn.dataset.reset].clear(); render(); });
+}
+let loaded = {};
 async function run() {
   const a = $("#mintA").value.trim(), b = $("#mintB").value.trim();
-  if (!a) return;
+  const bad = !MINT_RE.test(a) ? "Token A" : b && !MINT_RE.test(b) ? "Token B" : null;
+  if (bad) {
+    loaded = {}; state = {};
+    $("#cards").innerHTML = "";
+    $("#overlap").style.display = "none"; $("#overlap").innerHTML = "";
+    $("#status").textContent = `Invalid ${bad} mint — paste a Solana mint address (32–44 base58 characters).`;
+    return;
+  }
+  excluded.A.clear(); excluded.B.clear();
   $("#status").textContent = "Loading…";
-  history.replaceState(null,"","?a="+a+(b?"&b="+b:""));
+  history.replaceState(null,"","?a="+encodeURIComponent(a)+(b?"&b="+encodeURIComponent(b):""));
   try {
     const [ta, tb] = await Promise.all([
       loadToken(a, FIXTURES[a]),
       b ? loadToken(b, FIXTURES[b]) : Promise.resolve(null)]);
-    $("#cards").innerHTML = card("A", ta) + (tb ? card("B", tb) : "");
-    $("#status").textContent = ta.publicLive
-      ? "Price / volume / liquidity: live GeckoTerminal." : "Public feed unreachable — fixture market data.";
-    if (tb) {
-      const ov = holderOverlap(state.A.r.cohort, state.B.r.cohort);
-      $("#overlap").style.display = "block";
-      $("#overlap").innerHTML = `<strong>Holder overlap</strong>
-        <span class="mut">${ov.length} top-20 wallets hold both tokens — rotation signal</span>
-        <table><tr><th>Wallet</th><th>${ta.symbol} PnL</th><th>${tb.symbol} PnL</th></tr>
-        ${ov.map(o => `<tr><td>${short(o.address)}</td><td>${usd(o.a.unrealizedPnlUsd)}</td>
-          <td>${usd(o.b.unrealizedPnlUsd)}</td></tr>`).join("")}</table>`;
-    }
-    document.querySelectorAll("[data-ex]").forEach(btn =>
-      btn.onclick = () => { const [k, addr] = btn.dataset.ex.split(/:(.+)/);
-        excluded[k].add(addr); run(); });
-  } catch (e) { $("#status").textContent = "Error: " + e.message; }
+    loaded = { A: ta, B: tb };
+    render();
+    const notes = [ta, tb].filter(Boolean).map(t =>
+      t.holdersSource.startsWith("snapshot")
+        ? `${t.symbol} holder PnL is a ${t.holdersSource}; market denominators are live.`
+        : t.holdersSource === "fixture-demo"
+          ? `${t.symbol} holder rows are synthetic demo data.`
+          : t.holdersSource === "unavailable"
+            ? `${t.symbol} holder PnL unavailable.` : null).filter(Boolean);
+    $("#status").textContent =
+      (ta.publicLive && (!tb || tb.publicLive)
+        ? "Price / volume / liquidity: live GeckoTerminal."
+        : "Public market feed unreachable for at least one token — fallback market data shown.")
+      + (notes.length ? " " + notes.join(" ") : "");
+  } catch (e) {
+    loaded = {}; $("#cards").innerHTML = "";
+    $("#overlap").style.display = "none"; $("#overlap").innerHTML = "";
+    $("#status").textContent = "Error: " + e.message;
+  }
 }
 $("#go").onclick = run;
 const q = new URLSearchParams(location.search);
-$("#mintA").value = q.get("a") || DEMO_PAIR[0]; $("#mintB").value = q.get("b") || DEMO_PAIR[1];
+$("#mintA").value = q.get("a") || DEMO_PAIR[0];
+$("#mintB").value = q.has("a") ? (q.get("b") || "") : DEMO_PAIR[1];
 fetch("./snapshot.json").then(r=>r.json()).then(snap=>{
-  $("#chips").innerHTML = '<span class="mut">Trending now:</span>' + snap.tokens.map(t=>
-    `<button data-mint="${t.mint}" style="background:#22303d">${t.symbol}</button>`).join("");
+  $("#chips").innerHTML = `<span class="mut">Trending at snapshot (${esc(snap.capturedAt.slice(0,10))}):</span>` + snap.tokens.map(t=>
+    `<button data-mint="${esc(t.mint)}" style="background:#22303d">${esc(t.symbol)}</button>`).join("");
   document.querySelectorAll("[data-mint]").forEach(b=>b.onclick=()=>{
     $("#mintB").value=$("#mintA").value; $("#mintA").value=b.dataset.mint; run(); });
 }).catch(()=>{});

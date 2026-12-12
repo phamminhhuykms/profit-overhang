@@ -15,8 +15,12 @@ createServer(async (req, res) => {
   if (url.pathname.startsWith("/api/cg/")) {
     if (!KEY) { res.writeHead(501, { "content-type": "application/json" });
       return res.end(JSON.stringify({ error: "CG_API_KEY not configured" })); }
-    const target = "https://pro-api.coingecko.com/api/v3/" +
-      url.pathname.slice(8) + url.search;
+    const path = url.pathname.slice(8);
+    if (!/^onchain\/networks\/solana\/tokens\/[1-9A-HJ-NP-Za-km-z]{32,44}\/top_holders$/.test(path)) {
+      res.writeHead(403, { "content-type": "application/json" });
+      return res.end(JSON.stringify({ error: "path not allowed" })); }
+    const target = "https://pro-api.coingecko.com/api/v3/" + path +
+      "?include_pnl_details=true";
     const hit = cache.get(target);
     if (hit && Date.now() - hit.at < 300_000) {
       res.writeHead(200, { "content-type": "application/json" }); return res.end(hit.body); }

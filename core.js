@@ -1,7 +1,8 @@
 // ProfitOverhang core metric — pure functions, no I/O. Shared by UI and tests.
 //
 // Definitions (locked 09/12 after independent critique):
-// - Cohort: top 20 holders after excluding labeled entities (DEX/LP/CEX/
+// - Cohort: the top holders the Analyst endpoint returns (10 rows), after
+//   excluding labeled entities (DEX/LP/CEX/
 //   bridge/treasury) and user-excluded wallets.
 // - Sell-pressure numerator: sum of POSITIVE unrealized PnL only. Underwater
 //   holders are reported separately (bagholder resistance), never netted.
@@ -16,12 +17,12 @@ export function computeOverhang({ holders, volume24hUsd, reserveUsd, excluded = 
     .filter(h => !h.entity && !excluded.has(h.address) &&
                  Number.isFinite(h.balanceUsd) && h.balanceUsd >= 0)
     .sort((a, b) => b.balanceUsd - a.balanceUsd)
-    .slice(0, 20);
+    .slice(0, 10);
 
   let profitUsd = 0, lossUsd = 0, knownBalance = 0, totalBalance = 0, knownCount = 0;
   for (const h of cohort) {
     totalBalance += h.balanceUsd;
-    if (h.unrealizedPnlUsd != null) {
+    if (Number.isFinite(h.unrealizedPnlUsd)) {
       knownCount++; knownBalance += h.balanceUsd;
       if (h.unrealizedPnlUsd > 0) profitUsd += h.unrealizedPnlUsd;
       else lossUsd += -h.unrealizedPnlUsd;
@@ -44,7 +45,8 @@ export function computeOverhang({ holders, volume24hUsd, reserveUsd, excluded = 
 
   return { cohort, profitUsd, lossUsd, quoteLiquidityUsd, daysOfVolume,
            liquidityMultiple, coverageByBalance, coverageByCount, band,
-           excludedEntities: holders.filter(h => h.entity).length };
+           excludedEntities: holders.filter(h => h.entity).length,
+           excludedManual: excluded.size };
 }
 
 export function holderOverlap(a, b) {

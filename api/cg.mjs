@@ -5,10 +5,10 @@ export default async function handler(req, res) {
   if (!key) return res.status(501).json({ error: "CG_API_KEY not configured" });
   const url = new URL(req.url, "http://x");
   const path = url.searchParams.get("path") || "";
-  if (!/^onchain\/networks\/solana\/tokens\/[A-Za-z0-9]+\/top_holders$/.test(path))
+  if (!/^onchain\/networks\/solana\/tokens\/[1-9A-HJ-NP-Za-km-z]{32,44}\/top_holders$/.test(path))
     return res.status(403).json({ error: "path not allowed" });
-  url.searchParams.delete("path");
-  const target = "https://pro-api.coingecko.com/api/v3/" + path + "?" + url.searchParams;
+  const target = "https://pro-api.coingecko.com/api/v3/" + path +
+    "?include_pnl_details=true";
   const hit = cache.get(target);
   if (hit && Date.now() - hit.at < 300000)
     return res.status(200).setHeader("content-type", "application/json").send(hit.body);
