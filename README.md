@@ -21,6 +21,13 @@ sell-pressure overhang with every number traceable to its source holder row.
   loads live through the proxy when available.
 - Shareable URLs (`?a=<mint>&b=<mint>`).
 
+## Screenshots
+Live app, real CoinGecko Analyst data (captured 13/12/2026):
+
+![Severe vs low overhang, side by side](docs/screenshots/1-severe-vs-low.png)
+![Holder tables and holder-overlap panel](docs/screenshots/2-holder-tables-overlap.png)
+![Methodology section](docs/screenshots/3-methodology.png)
+
 ## Run locally
     node server.mjs            # http://localhost:8787
     CG_API_KEY=<your key> node server.mjs   # live Analyst holder PnL
